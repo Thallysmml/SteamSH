@@ -147,25 +147,26 @@ source "$SOURCE/engine.sh"
 			4)	
 				while true; do
 				unset OPTION
-				read -p "$LIB_CUSTOMEXE " OPTION
-					if [[ "$OPTION" == "$CUSTOM_EXEDEL" ]]; then
-						unset CUSTOM_EXE
-						update_conf
-						break
-					elif [[ "$OPTION" == "$CUSTOM_EXENEW" ]]; then
-						read -p "$LIB_CUSTOMEXE2 $GAME_NAME? $YES_NOT: " OPTION
-							if [[ "$OPTION" == [YySs] ]]; then
+				read -p "$LIB_CUSTOMEXE2 $GAME_NAME? $YES_NOT: " OPTION
+					if [[ "$OPTION" == [YySs] ]]; then
+						unset OPTION
+						read -p "$LIB_CUSTOMEXE " OPTION
+							if [[ "$OPTION" == "$CUSTOM_EXEDEL" ]]; then
+								unset CUSTOM_EXE
+								update_conf
+								break
+							elif [[ "$OPTION" == "$CUSTOM_EXENEW" ]]; then
 								unset CUSTOM_EXE
 								read -p "$LIB_CUSTOMEXE3 " CUSTOM_EXE
 								update_conf
-								break
-							elif [[ "$OPTION" == [Nn] ]]; then
 								break
 							else
 								echo "$INVALID_VALUE"
 								read -p "$ENTER_RETRY"
 								continue
 							fi
+					elif [[ "$OPTION" == [Nn] ]]; then
+						break
 					else
 						echo "$INVALID_VALUE"
 						read -p "$ENTER_RETRY"

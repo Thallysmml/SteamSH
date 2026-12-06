@@ -93,3 +93,32 @@ ENG_PLAT="Use Linux or Windows version? (L/W): "
 
 ENG_ERRO="Something went wrong with your installation, try"
 ENG_ERRO2="reconfiguring your Steam username set on first run"
+
+#MODS
+
+MODS_MENU="==========================================
+               MOD MANAGER
+=========================================="
+MODS_MENU2="0- Back to main menu
+=========================================="
+
+MODS_GOLDFALSE="Goldberg is not applied to this game (Note that mods will not work without it installed)"
+MODS_GOLDOPT="Do you want to apply Goldberg to"
+MODS_GOLDREJ="Therefore, it will not be possible to apply mods to the game:"
+MODS_APPIDS="Enter the mod APPIDs separated by spaces to install:"
+MODS_SUCCESS="Mods were successfully installed"
+MODS_ERROR="Failed to install mods"
+
+MODS_SUBMENU="==========================================
+Managing mods for:"
+MODS_SUBMENU2="------------------------------------------
+1- Install new mods
+2- Uninstall mods
+0- Back to main menu
+=========================================="
+
+MODS_DEL_CONFIRM="Note that this option deletes ALL mods from the folder"
+MODS_DEL_CONFIRM2="Do you really want to delete ALL mods?"
+MODS_DEL_CONFIRM3="To delete the mods, type DELETE:"
+
+DELETEMODS="DELETE"
