@@ -1,5 +1,4 @@
-<div align="center">
-  <img src="SteamSH/source/TXT/icon.png" alt="SteamSH Logo" width="140"
+<img src="source/TXT/icon.png" alt="SteamSH Logo" width="120">
 
 # English
 
