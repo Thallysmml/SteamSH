@@ -1,0 +1,162 @@
+#GLOBAL
+
+ENTER="Pressione ENTER para continuar"
+ENTER_Q="Pressione ENTER para continuar ou Q para voltar..."
+ENTER_RETRY="Pressione ENTER para tentar novamente..."
+ENTER_MENU="Pressione ENTER para voltar ao menu..."
+INVALID_VALUE="Por favor, insira um valor válido"
+CHOOSE="Escolha uma opção:"
+YES_NOT="(S/N)"
+GLOBAL_SEC="Entrada inválida, reiniciando menu..."
+BACK_TO_MENU="Voltar ao menu"
+USER="Nome"
+DELETE="DESINSTALAR"
+
+#INICIALIZADOR
+
+DEFAULT_INI="O seu idioma padrão é:"
+DEFAULT_INI2="Você realmente seleciona o padrão? (Enter para continuar ou Q para voltar)"
+USERNAME_INI="Indique o seu username da Steam (não é apelido, é username):"
+USERCONFIRMATION_INI="Confirmar username:"
+
+DESKTOP_INI="Você deseja criar um atalho .desktop no menu de apps da sua distro?"
+DESKTOP_INI2="Deseja criar um atalho na área de trabalho?"
+DESKTOP_INI_DELETE="Você já possui atalho para o menu de apps, deseja apagá-lo?"
+DESKTOP_INI_DELETE2="Você já possui atalho para a área de trabalho, deseja apagá-lo?"
+
+#MENU PRINCIPAL
+
+MENU="=======================================
+      GERENCIADOR DE JOGOS STEAM
+======================================="
+MENU_2="---------------------------------------
+1- Instalar novos jogos
+2- Biblioteca
+3- Steam Workshop
+4- Configurações
+0- Sair
+======================================="
+
+MENU_ERROR="O arquivo da instância não foi encontrado em"
+
+SUBMENU_CONFIG_CREDITS="SteamSH V2.0 (POWERED BY UMU & GOLDBERG)"
+SUBMENU_CONFIG="========================================
+        CONFIGURAÇÕES DO STEAMSH
+========================================
+1- Alterar Linguagem
+2- Alterar nickname Steam
+3- Gerenciar atalhos do SteamSH
+4- Atualizar SteamSH
+5- Desinstalar SteamSH
+0- Voltar ao menu principal
+========================================"
+
+MENU_UPDATER="Atualizar o SteamSH?"
+
+MENU_UNI="=============================================
+                Desinstalador
+============================================
+1- Desinstalação parcial do SteamSH (SEGURA)
+2- Desinstalação COMPLETA do SteamSH
+3- Desinstalar TODOS os jogos e PREFIXOS
+0- Voltar ao menu
+============================================"
+
+MENU_UNI_NOTE="Esta opção apagará apenas o SteamSH (Mantendo os seus jogos, saves, prefixos e mods intactos)"
+MENU_UNI_NOTE2="Note que esta opção apagará o SteamSH, TODOS os jogos instalados, 
+prefixos, e mods (Somente saves de alguns jogos nativos se manterão)"
+MENU_UNI_NOTE3="Essa opção apagará todos os jogos e saves, e manterá apenas o launcher instalado"
+
+MENU_UNI_CONFIRM="Prosseguir com a desinstalação?"
+MENU_UNI_CONFIRM2="Digite DESINSTALAR para confirmar:"
+MENU_UNI_CONFIRM_EXTRA="Digite seu NOME DE USUÁRIO para confirmar a desinstalação"
+
+#BIBLIOTECA
+
+LIB_DECO="========================================="
+LIB_DECO2="-----------------------------------------"
+LIB_NAME="            BIBLIOTECA STEAM"
+LIB_BACKTO="0- Voltar ao menu principal"
+LIB_PLAT="Plataforma:"
+LIB_GAME="Gerenciando:"
+LIB_SUBOPTION="1- Abrir o jogo
+2- Atualizar o jogo
+3- Desinstalar o jogo
+4- Configurar executável manual
+5- Definir argumentos de inicialização
+0- Voltar para o menu principal"
+LIB_NONE="Você ainda não instalou nenhum jogo"
+
+LIB_UPD="Atualizar o jogo? (S/N):"
+
+LIB_DEL="Você realmente quer deletar"
+LIB_DEL_CONFIRM="Para confirmar a exclusão digite DESINSTALAR:"
+LIB_ERROR="O jogo não foi encontrado em"
+LIB_DEL_PFX="Você realmente deseja apagar o prefixo do jogo?"
+LIB_PFX="O prefixo foi mantido em: "
+
+LIB_CUSTOMEXE="Digite PROSSEGUIR para indicar ou digite APAGAR para apagar o executável manual atual:"
+LIB_CUSTOMEXE2="Você deseja indicar um executável manual para"
+LIB_CUSTOMEXE3="Indique o caminho para o executável:"
+LIB_CUSTOM_EXE="Caminho:"
+
+LIB_ARGS="Argumentos:"
+LIB_ARGSNEW="Adicionar novos argumentos?"
+LIB_ARGSHINT="DICA: Utilize as variáveis exatamente como usaria na Steam"
+LIB_ARGSALERT="Observe que novos valores sobrepoem os antigos COMPLETAMENTE"
+
+CUSTOM_EXEDEL="APAGAR"
+CUSTOM_EXENEW="PROSSEGUIR"
+
+#INSTALADOR
+
+INS="=========================================
+        INSTALADOR DE JOGOS STEAM
+========================================="
+INS_1="0- Menu Principal
+========================================="
+INS_2="Insira a APPID de um jogo da sua biblioteca STEAM:"
+
+#ENGINE
+
+ENG_SUCCESS="O jogo foi instalado com sucesso, pressione ENTER para voltar ao menu"
+
+ENG_GOLDOPT="Deseja aplicar Goldberg Emulator? (S/N):"
+ENG_GOLDTRUE="Goldberg Emulator aplicado com sucesso"
+ENG_GOLDFALSE="Não foi possível aplicar o Goldberg Emulator (Nenhuma API encontrada)"
+
+ENG_INVALID="O AppID inserido não foi encontrado na base de dados da Steam"
+ENG_CONFIRM="O jogo é"
+ENG_PLAT="Utilizar versão Linux ou Windows? (L/W): "
+
+ENG_ERRO="Alguma coisa deu errado na sua instalação, tente"
+ENG_ERRO2="Tente alterar seu nome de usuário nas configurações"
+
+#MODS
+
+MODS_MENU="==========================================
+            GERENCIADOR DE MODS
+=========================================="
+MODS_MENU2="0- Voltar para o menu principal
+=========================================="
+
+MODS_GOLDFALSE="O goldberg não está aplicado a esse jogo (Observe que mods não funcionarão sem ele instalado)"
+MODS_GOLDOPT="Deseja aplicar o goldberg a"
+MODS_GOLDREJ="Dessa forma não será possível aplicar mods ao jogo:"
+MODS_APPIDS="Digite os APPIDS dos mods com espaços para instalar:"
+MODS_SUCCESS="Os mods foram instalados com sucesso"
+MODS_ERROR="Houve uma falha na instalação dos mods"
+
+MODS_SUBMENU="==========================================
+Gerenciando mods para:"
+MODS_SUBMENU2="------------------------------------------
+1- Instalar novos mods
+2- Desinstalar mods
+0- Voltar ao menu principal
+=========================================="
+
+MODS_DEL_CONFIRM="Observe que esta opção apaga TODOS os mods da pasta"
+MODS_DEL_CONFIRM2="Você realmente deseja deletar TODOS os mods?"
+MODS_DEL_CONFIRM3="Para apagar os mods digite DELETAR:"
+
+DELETEMODS="DELETAR"
