@@ -1,0 +1,166 @@
+#GLOBAL
+
+ENTER="Press ENTER to continue"
+ENTER_Q="Press ENTER to continue or Q to go back..."
+ENTER_RETRY="Press ENTER to try again..."
+ENTER_MENU="Press ENTER to return to the menu..."
+INVALID_VALUE="Please enter a valid value"
+CHOOSE="Choose an option:"
+YES_NOT="(Y/N)"
+GLOBAL_SEC="Invalid input, restarting menu..."
+BACK_TO_MENU="Back to menu"
+USER="Name"
+DELETE="UNINSTALL"
+
+#INITIALIZER
+
+DEFAULT_INI="Do you really want to select the default?"
+USERNAME_INI="Finally, enter your Steam username (not your display name, your account username):"
+USERCONFIRMATION_INI="Confirm username:"
+
+DEFAULT_INI="Your default language is:"
+DEFAULT_INI2="Do you really want to select the default? (Enter to continue or Q to go back)"
+USERNAME_INI="Enter your Steam username (not your display name, your account username):"
+USERCONFIRMATION_INI="Confirm username:"
+
+DESKTOP_INI="Do you want to create a .desktop shortcut in your distro's application menu?"
+DESKTOP_INI2="Do you want to create a shortcut on your desktop?"
+DESKTOP_INI_DELETE="You already have an application menu shortcut, do you want to delete it?"
+DESKTOP_INI_DELETE2="You already have a desktop shortcut, do you want to delete it?"
+
+#MAIN MENU
+
+MENU="=======================================
+          STEAM GAME MANAGER
+======================================="
+MENU_2="---------------------------------------
+1- Install new games
+2- Library
+3- Steam Workshop
+4- Settings
+0- Exit
+======================================="
+
+MENU_ERROR="The instance file was not found in"
+
+SUBMENU_CONFIG_CREDITS="SteamSH V2.0 (POWERED BY UMU & GOLDBERG)"
+SUBMENU_CONFIG="========================================
+            STEAMSH SETTINGS
+========================================
+1- Change language
+2- Change Steam nickname
+3- Manage SteamSH shortcuts
+4- Update SteamSH
+5- Uninstall SteamSH
+0- Back to main menu
+========================================"
+
+MENU_UPDATER="Update SteamSH?"
+
+MENU_UNI="=============================================
+                 Uninstaller
+=============================================
+1- Partial SteamSH uninstall (SAFE)
+2- COMPLETE SteamSH uninstall
+3- Uninstall ALL games and prefixes
+0- Back to menu
+============================================="
+
+MENU_UNI_NOTE="This option will delete only SteamSH (keeping your games, saves, prefixes, and mods intact)"
+MENU_UNI_NOTE2="Note that this option will delete SteamSH, ALL installed games,
+prefixes, and mods (only saves from some native games will remain)"
+MENU_UNI_NOTE3="This option will delete all games and saves, keeping only the launcher installed"
+
+MENU_UNI_CONFIRM="Proceed with uninstallation?"
+MENU_UNI_CONFIRM2="Type UNINSTALL to confirm:"
+MENU_UNI_CONFIRM_EXTRA="Enter your USERNAME to confirm uninstallation: "
+
+#LIBRARY
+
+LIB_DECO="========================================="
+LIB_DECO2="-----------------------------------------"
+LIB_NAME="              STEAM LIBRARY"
+LIB_BACKTO="0- Back to main menu"
+LIB_PLAT="Platform:"
+LIB_GAME="Managing:"
+LIB_SUBOPTION="1- Launch game
+2- Update game
+3- Uninstall game
+4- Configure manual executable
+5- Set launch options
+0- Back to main menu"
+LIB_NONE="You haven't installed any games yet"
+
+LIB_UPD="Update game? (Y/N):"
+
+LIB_DEL="Do you really want to delete"
+LIB_DEL_CONFIRM="To confirm deletion, type UNINSTALL:"
+LIB_ERROR="The game was not found in"
+LIB_DEL_PFX="Do you really want to delete the game's prefix?"
+LIB_PFX="The prefix was kept at: "
+
+LIB_CUSTOMEXE="Type PROCEED to set or type DELETE to remove the current manual executable:"
+LIB_CUSTOMEXE2="Do you want to set a manual executable for"
+LIB_CUSTOMEXE3="Enter the path to the executable:"
+
+CUSTOM_EXEDEL="DELETE"
+CUSTOM_EXENEW="PROCEED"
+LIB_CUSTOM_EXE="Path:"
+
+LIB_ARGS="Arguments:"
+LIB_ARGSNEW="Add new arguments?"
+LIB_ARGSHINT="TIP: Use the variables just as you would on Steam"
+LIB_ARGSALERT="Note that new values COMPLETELY overwrite the old ones"
+
+#INSTALLER
+
+INS="=========================================
+           STEAM GAME INSTALLER
+========================================="
+INS_1="0- Main Menu
+========================================="
+INS_2="Enter the APPID of a game from your STEAM library:"
+
+#ENGINE
+
+ENG_SUCCESS="The game was installed successfully, press ENTER to return to the menu"
+
+ENG_GOLDOPT="Do you want to apply Goldberg Emulator? (Y/N):"
+ENG_GOLDTRUE="Goldberg Emulator applied successfully"
+ENG_GOLDFALSE="Could not apply Goldberg Emulator (No API found)"
+
+ENG_INVALID="The entered AppID was not found in the Steam database"
+ENG_CONFIRM="Is the game"
+ENG_PLAT="Use Linux or Windows version? (L/W): "
+
+ENG_ERRO="Something went wrong with your installation, try"
+ENG_ERRO2="Try to change your username in settings"
+
+#MODS
+
+MODS_MENU="==========================================
+               MOD MANAGER
+=========================================="
+MODS_MENU2="0- Back to main menu
+=========================================="
+
+MODS_GOLDFALSE="Goldberg is not applied to this game (Note that mods will not work without it installed)"
+MODS_GOLDOPT="Do you want to apply Goldberg to"
+MODS_GOLDREJ="Therefore, it will not be possible to apply mods to the game:"
+MODS_APPIDS="Enter the mod APPIDs separated by spaces to install:"
+MODS_SUCCESS="Mods were successfully installed"
+MODS_ERROR="Failed to install mods"
+
+MODS_SUBMENU="==========================================
+Managing mods for:"
+MODS_SUBMENU2="------------------------------------------
+1- Install new mods
+2- Uninstall mods
+0- Back to main menu
+=========================================="
+
+MODS_DEL_CONFIRM="Note that this option deletes ALL mods from the folder"
+MODS_DEL_CONFIRM2="Do you really want to delete ALL mods?"
+MODS_DEL_CONFIRM3="To delete the mods, type DELETE:"
+
+DELETEMODS="DELETE"

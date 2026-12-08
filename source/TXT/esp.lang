@@ -1,0 +1,166 @@
+#GLOBAL
+
+ENTER="Presiona ENTER para continuar"
+ENTER_Q="Presiona ENTER para continuar o Q para volver..."
+ENTER_RETRY="Presiona ENTER para intentarlo de nuevo..."
+ENTER_MENU="Presiona ENTER para volver al menú..."
+INVALID_VALUE="Por favor, introduce un valor válido"
+CHOOSE="Elige una opción:"
+YES_NOT="(S/N)"
+GLOBAL_SEC="Entrada no válida, reiniciando menú..."
+BACK_TO_MENU="Volver al menú"
+USER="Nombre"
+DELETE="DESINSTALAR"
+
+#INICIALIZADOR
+
+DEFAULT_INI="¿Realmente deseas seleccionar el predeterminado?"
+USERNAME_INI="Para finalizar, indica tu nombre de usuario de Steam (no es el apodo, es el usuario):"
+USERCONFIRMATION_INI="Confirmar nombre de usuario:"
+
+DEFAULT_INI="Tu idioma predeterminado es:"
+DEFAULT_INI2="¿Realmente deseas seleccionar el predeterminado? (Enter para continuar o Q para volver)"
+USERNAME_INI="Indica tu nombre de usuario de Steam (no es el apodo, es el usuario):"
+USERCONFIRMATION_INI="Confirmar nombre de usuario:"
+
+DESKTOP_INI="¿Deseas crear un acceso directo .desktop en el menú de aplicaciones de tu distro?"
+DESKTOP_INI2="¿Deseas crear un acceso directo en el escritorio?"
+DESKTOP_INI_DELETE="Ya tienes un acceso directo en el menú de aplicaciones, ¿deseas eliminarlo?"
+DESKTOP_INI_DELETE2="Ya tienes un acceso directo en el escritorio, ¿deseas eliminarlo?"
+
+#MENU PRINCIPAL
+
+MENU="=======================================
+       GESTOR DE JUEGOS DE STEAM
+======================================="
+MENU_2="---------------------------------------
+1- Instalar nuevos juegos
+2- Biblioteca
+3- Steam Workshop
+4- Configuración
+0- Salir
+======================================="
+
+MENU_ERROR="El archivo de la instancia no se encontró en"
+
+SUBMENU_CONFIG_CREDITS="SteamSH V2.0 (POWERED BY UMU & GOLDBERG)"
+SUBMENU_CONFIG="========================================
+        CONFIGURACIÓN DE STEAMSH
+========================================
+1- Cambiar idioma
+2- Cambiar apodo de Steam
+3- Gestionar accesos directos de SteamSH
+4- Actualizar SteamSH
+5- Desinstalar SteamSH
+0- Volver al menú principal
+========================================"
+
+MENU_UPDATER="¿Actualizar SteamSH?"
+
+MENU_UNI="=============================================
+                Desinstalador
+=============================================
+1- Desinstalación parcial de SteamSH (SEGURA)
+2- Desinstalación COMPLETA de SteamSH
+3- Desinstalar TODOS los juegos y PREFIJOS
+0- Volver al menú
+============================================="
+
+MENU_UNI_NOTE="Esta opción eliminará solo SteamSH (manteniendo tus juegos, partidas guardadas, prefijos y mods intactos)"
+MENU_UNI_NOTE2="Ten en cuenta que esta opción eliminará SteamSH, TODOS los juegos instalados,
+prefijos y mods (solo se mantendrán las partidas guardadas de algunos juegos nativos)"
+MENU_UNI_NOTE3="Esta opción eliminará todos los juegos y partidas guardadas, manteniendo solo el lanzador instalado"
+
+MENU_UNI_CONFIRM="¿Continuar con la desinstalación?"
+MENU_UNI_CONFIRM2="Escribe DESINSTALAR para confirmar:"
+MENU_UNI_CONFIRM_EXTRA="Escribe tu NOMBRE DE USUARIO para confirmar la desinstalación:"
+
+#BIBLIOTECA
+
+LIB_DECO="========================================="
+LIB_DECO2="-----------------------------------------"
+LIB_NAME="           BIBLIOTECA DE STEAM"
+LIB_BACKTO="0- Volver al menú principal"
+LIB_PLAT="Plataforma:"
+LIB_GAME="Gestionando:"
+LIB_SUBOPTION="1- Iniciar juego
+2- Actualizar juego
+3- Desinstalar juego
+4- Configurar ejecutable manual
+5- Definir parámetros de lanzamiento
+0- Volver al menú principal"
+LIB_NONE="Aún no has instalado ningún juego"
+
+LIB_UPD="¿Actualizar el juego? (S/N):"
+
+LIB_DEL="¿Realmente quieres eliminar"
+LIB_DEL_CONFIRM="Para confirmar la eliminación escribe DESINSTALAR:"
+LIB_ERROR="El juego no se encontró en"
+LIB_DEL_PFX="¿Realmente deseas eliminar el prefijo del juego?"
+LIB_PFX="El prefijo se mantuvo en: "
+
+LIB_CUSTOMEXE="Escriba CONTINUAR para indicar o escriba BORRAR para eliminar el ejecutable manual actual:"
+LIB_CUSTOMEXE2="¿Desea indicar un ejecutable manual para"
+LIB_CUSTOMEXE3="Indique la ruta al ejecutable:"
+
+CUSTOM_EXEDEL="BORRAR"
+CUSTOM_EXENEW="CONTINUAR"
+LIB_CUSTOM_EXE="Ruta:"
+
+LIB_ARGS="Argumentos:"
+LIB_ARGSNEW="¿Añadir nuevos argumentos?"
+LIB_ARGSHINT="CONSEJO: Utilice las variables exactamente como lo haría en Steam"
+LIB_ARGSALERT="Tenga en cuenta que los nuevos valores sobrescriben los antiguos por COMPLETO"
+
+#INSTALADOR
+
+INS="=========================================
+       INSTALADOR DE JUEGOS DE STEAM
+========================================="
+INS_1="0- Menú Principal
+========================================="
+INS_2="Introduce el APPID de un juego de tu biblioteca de STEAM:"
+
+#ENGINE
+
+ENG_SUCCESS="El juego se instaló correctamente, presiona ENTER para volver al menú"
+
+ENG_GOLDOPT="¿Deseas aplicar Goldberg Emulator? (S/N):"
+ENG_GOLDTRUE="Goldberg Emulator aplicado con éxito"
+ENG_GOLDFALSE="No se pudo aplicar Goldberg Emulator (No se encontró ninguna API)"
+
+ENG_INVALID="El AppID introducido no se encontró en la base de datos de Steam"
+ENG_CONFIRM="¿El juego es"
+ENG_PLAT="¿Usar versión de Linux o Windows? (L/W): "
+
+ENG_ERRO="Algo salió mal en tu instalación, intenta"
+ENG_ERRO2="Intenta cambiar tu nombre de usuario en la configuracion"
+
+#MODS
+
+MODS_MENU="==========================================
+             GESTOR DE MODS
+=========================================="
+MODS_MENU2="0- Volver al menú principal
+=========================================="
+
+MODS_GOLDFALSE="Goldberg no está aplicado a este juego (Ten en cuenta que los mods no funcionararán sin él instalado)"
+MODS_GOLDOPT="¿Deseas aplicar Goldberg a"
+MODS_GOLDREJ="De esta forma no será posible aplicar mods al juego:"
+MODS_APPIDS="Ingresa los APPIDs de los mods separados por espacios para instalar:"
+MODS_SUCCESS="Los mods se instalaron correctamente"
+MODS_ERROR="Hubo un fallo en la instalación de los mods"
+
+MODS_SUBMENU="==========================================
+Gestionando mods para:"
+MODS_SUBMENU2="------------------------------------------
+1- Instalar nuevos mods
+2- Desinstalar mods
+0- Volver al menú principal
+=========================================="
+
+MODS_DEL_CONFIRM="Ten en cuenta que esta opción borra TODOS los mods de la carpeta"
+MODS_DEL_CONFIRM2="¿Realmente deseas eliminar TODOS los mods?"
+MODS_DEL_CONFIRM3="Para borrar los mods, escribe ELIMINAR:"
+
+DELETEMODS="ELIMINAR"
