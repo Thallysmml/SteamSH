@@ -1,3 +1,6 @@
+<div align="center">
+  <img src="SteamSH/source/TXT/icon.png" alt="SteamSH Logo" width="140"
+
 # English
 
 This is a terminal launcher entirely in bash that I made to help me use SteamCMD on a daily basis. If this helps you in any way, download it too.
