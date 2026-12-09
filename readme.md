@@ -33,6 +33,7 @@ Note: This command lasts until the next reboot. To make it permanent, create a f
 
 ## Key Features
 
+* **DRM-Free Experience:** Play your legally owned Steam games offline without needing the heavy official Steam client running in the background.
 * **100% Pure Bash:** Ultra-lightweight with zero heavy GUI overhead.
 * **CLI Arguments Support:** Launch games (`steamsh -p <appid>`), list your library (`steamsh -l`), and manage everything directly from the terminal without opening the interactive menu.
 * **Desktop Integration:** Automatically creates `.desktop` shortcuts in your app menu and desktop, plus a global `steamsh` command in `~/.local/bin`.
@@ -71,6 +72,7 @@ Nota: Este comando es válido hasta el próximo reinicio. Para hacerlo permanent
 
 ## Características Principales
 
+* **Experiencia DRM-Free:** Juega tus títulos de Steam adquiridos legalmente sin conexión y sin necesidad de ejecutar el pesado cliente oficial de Steam en segundo plano.
 * **100% Bash Puro:** Ultraligero y sin la sobrecarga de interfaces gráficas pesadas.
 * **Soporte de Argumentos CLI:** Lanza juegos (`steamsh -p <appid>`), lista tu biblioteca (`steamsh -l`) y gestiona todo directamente desde la terminal sin abrir el menú interactivo.
 * **Integración con el Escritorio:** Crea automáticamente accesos directos `.desktop` en tu menú de aplicaciones y escritorio, además de un comando global `steamsh` en `~/.local/bin`.
@@ -109,6 +111,7 @@ Nota: Esse comando vale até a próxima reinicialização. Para tornar permanent
 
 ## Principais Recursos
 
+* **Experiência DRM-Free:** Jogue seus jogos originais da Steam offline sem precisar rodar o cliente oficial pesado em segundo plano.
 * **100% Bash Puro:** Ultra-leve e sem o peso de interfaces gráficas pesadas.
 * **Suporte a Argumentos CLI:** Inicie jogos (`steamsh -p <appid>`), liste sua biblioteca (`steamsh -l`) e gerencie tudo direto pelo terminal sem abrir o menu interativo.
 * **Integração com o Desktop:** Cria automaticamente atalhos `.desktop` no seu menu de aplicativos e área de trabalho, além de um comando global `steamsh` em `~/.local/bin`.
