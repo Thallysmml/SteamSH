@@ -20,5 +20,6 @@ if [ -z "$USER_STEAM" ]; then
 fi
 
 clear
+[ ! -f "$GOLD/name/account_name.txt" ] && printf "%s" "$USER_STEAM" > "$GOLD/name/account_name.txt"
 [ ! -d "$GAMES" ] && mkdir -p "$GAMES"
 exec "$FIRST"
