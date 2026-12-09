@@ -119,3 +119,5 @@ Nota: Esse comando vale até a próxima reinicialização. Para tornar permanent
 dependencies: `SteamCMD`, `curl`, `python3`, `file`, `coreutils`.
 
 Você provavelmente já tem tudo isso, exceto `SteamCMD`.
+
+🇧🇷
