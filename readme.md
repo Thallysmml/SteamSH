@@ -33,10 +33,10 @@ Note: This command lasts until the next reboot. To make it permanent, create a f
 
 ## Key Features
 
-* **100% Pure `Bash`:** Ultra-lightweight with zero heavy GUI overhead.
+* **100% Pure Bash:** Ultra-lightweight with zero heavy GUI overhead.
 * **CLI Arguments Support:** Launch games (`steamsh -p <appid>`), list your library (`steamsh -l`), and manage everything directly from the terminal without opening the interactive menu.
 * **Desktop Integration:** Automatically creates `.desktop` shortcuts in your app menu and desktop, plus a global `steamsh` command in `~/.local/bin`.
-* **Automated Mods & `Goldberg` Integration:** Batch-download Steam Workshop mods via `SteamCMD` and automatically configure them with `Goldberg Emulator`.
+* **Automated Mods & Goldberg Integration:** Batch-download Steam Workshop mods via `SteamCMD` and automatically configure them with `Goldberg Emulator`.
 
 --------------------------------------------------------------------------------------------------------------------------------------
 
@@ -71,10 +71,10 @@ Nota: Este comando es válido hasta el próximo reinicio. Para hacerlo permanent
 
 ## Características Principales
 
-* **100% `Bash` Puro:** Ultraligero y sin la sobrecarga de interfaces gráficas pesadas.
+* **100% Bash Puro:** Ultraligero y sin la sobrecarga de interfaces gráficas pesadas.
 * **Soporte de Argumentos CLI:** Lanza juegos (`steamsh -p <appid>`), lista tu biblioteca (`steamsh -l`) y gestiona todo directamente desde la terminal sin abrir el menú interactivo.
 * **Integración con el Escritorio:** Crea automáticamente accesos directos `.desktop` en tu menú de aplicaciones y escritorio, además de un comando global `steamsh` en `~/.local/bin`.
-* **Mods Automatizados e Integración con `Goldberg`:** Descarga mods de Steam Workshop por lotes a través de `SteamCMD` y configúralos automáticamente con `Goldberg Emulator`.
+* **Mods Automatizados e Integración con Goldberg:** Descarga mods de Steam Workshop por lotes a través de `SteamCMD` y configúralos automáticamente con `Goldberg Emulator`.
 
 --------------------------------------------------------------------------------------------------------------------------------------
 
@@ -109,10 +109,10 @@ Nota: Esse comando vale até a próxima reinicialização. Para tornar permanent
 
 ## Principais Recursos
 
-* **100% `Bash` Puro:** Ultra-leve e sem o peso de interfaces gráficas pesadas.
+* **100% Bash Puro:** Ultra-leve e sem o peso de interfaces gráficas pesadas.
 * **Suporte a Argumentos CLI:** Inicie jogos (`steamsh -p <appid>`), liste sua biblioteca (`steamsh -l`) e gerencie tudo direto pelo terminal sem abrir o menu interativo.
 * **Integração com o Desktop:** Cria automaticamente atalhos `.desktop` no seu menu de aplicativos e área de trabalho, além de um comando global `steamsh` em `~/.local/bin`.
-* **Mods Automatizados e Integração com `Goldberg`:** Baixe mods da Oficina Steam em lote via `SteamCMD` e configure-os automaticamente com o `Goldberg Emulator`.
+* **Mods Automatizados e Integração com Goldberg:** Baixe mods da Oficina Steam em lote via `SteamCMD` e configure-os automaticamente com o `Goldberg Emulator`.
 
 --------------------------------------------------------------------------------------------------------------------------------------
 
