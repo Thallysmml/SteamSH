@@ -61,8 +61,8 @@ DEP_LINUXPREFIX="$HOME/Games/SteamSH_deprecated/linuxprefix"
 			chmod +x "$HOME/Games/SteamSH/ini.sh"
 		fi
 		
-		sed -i 's|^VERSION=.*|VERSION="2.1"|' "$MAIN_CONFIGPATH"
-		grep -q '^VERSION=' "$MAIN_CONFIGPATH" || printf '\nVERSION="2.1"\n' >> "$MAIN_CONFIGPATH"
+		sed -i 's|^VERSION=.*|VERSION="2.1.1"|' "$MAIN_CONFIGPATH"
+		grep -q '^VERSION=' "$MAIN_CONFIGPATH" || printf '\nVERSION="2.1.1"\n' >> "$MAIN_CONFIGPATH"
 		exec "$HOME/Games/SteamSH/ini.sh" < /dev/tty
 }
 

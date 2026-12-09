@@ -33,10 +33,14 @@ source "$SOURCE/engine.sh"
 		if [ "$PLATFORM" == "Linux" ]; then
 			LINUX_PREFIX="$ROOT/linuxprefix/$GAME_DIR"
 			GOLDBERGL_SETTINGS="$LINUX_PREFIX/data/Goldberg SteamEmu Saves/settings"
-			mkdir -p "$LINUX_PREFIX/data" "$LINUX_PREFIX/config" "$GOLDBERGL_SETTINGS"
+			GOLDBERGL64_SETTINGS="$LINUX_PREFIX/data/GSE Saves/settings"
+			mkdir -p "$LINUX_PREFIX/data" "$LINUX_PREFIX/config" "$GOLDBERGL_SETTINGS" "$GOLDBERGL64_SETTINGS"
 			
 			for file in "$GOLD/name/"*; do
-				[ -f "$file" ] && ln -sf "$file" "$GOLDBERGL_SETTINGS/$(basename "$file")"
+				if [ -f "$file" ]; then
+					ln -sf "$file" "$GOLDBERGL_SETTINGS/$(basename "$file")"
+					ln -sf "$file" "$GOLDBERGL64_SETTINGS/$(basename "$file")"
+				fi
 			done
 
 			(
@@ -46,9 +50,13 @@ source "$SOURCE/engine.sh"
 			)
 		else
 			GOLDBERGW_SETTINGS="$UMU/prefixes/$GAME_DIR/drive_c/users/steamuser/AppData/Roaming/Goldberg SteamEmu Saves/settings"
-			mkdir -p "$GOLDBERGW_SETTINGS"
+			GOLDBERGW64_SETTINGS="$UMU/prefixes/$GAME_DIR/drive_c/users/steamuser/AppData/Roaming/GSE Saves/settings"
+			mkdir -p "$GOLDBERGW_SETTINGS" "$GOLDBERGW64_SETTINGS"
 			for file in "$GOLD/name/"*; do
-				[ -f "$file" ] && ln -sf "$file" "$GOLDBERGW_SETTINGS/$(basename "$file")"
+				if [ -f "$file" ]; then
+					ln -sf "$file" "$GOLDBERGW_SETTINGS/$(basename "$file")"
+					ln -sf "$file" "$GOLDBERGW64_SETTINGS/$(basename "$file")"
+				fi
 			done
 			(cd "$(dirname "$TARGET")" && eval "$FINAL_CMD")
 		fi

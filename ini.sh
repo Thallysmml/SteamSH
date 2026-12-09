@@ -21,5 +21,6 @@ fi
 
 clear
 [ ! -f "$GOLD/name/account_name.txt" ] && printf "%s" "$USER_STEAM" > "$GOLD/name/account_name.txt"
+[ ! -f "$GOLD/name/configs.user.ini" ] && printf '[user::general]\naccount_name=%s\n' "${USER_STEAM:-gse orca}" > "$GOLD/name/configs.user.ini"
 [ ! -d "$GAMES" ] && mkdir -p "$GAMES"
 exec "$FIRST"

@@ -244,8 +244,9 @@ while true; do
 	
 		if [[ "$OPTION" == [YySs] ]]; then
 			sed -i "s|^USER_STEAM=.*|USER_STEAM=\"$USER_STEAM\"|" "$SOURCE/TXT/configpath.conf"
-			mkdir -p "$GOLD/name"printf
+			mkdir -p "$GOLD/name"
 			printf "%s" "$USER_STEAM" > "$GOLD/name/account_name.txt"
+			printf '[user::general]\naccount_name=%s\n' "${USER_STEAM:-gse orca}" > "$GOLD/name/configs.user.ini"
 			break
 			
 		elif [[ "$OPTION" == [Nn] ]]; then

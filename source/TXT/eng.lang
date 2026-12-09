@@ -43,28 +43,28 @@ MENU_2="---------------------------------------
 
 MENU_ERROR="The instance file was not found in"
 
-SUBMENU_CONFIG_CREDITS="SteamSH V2.1 (POWERED BY UMU & GOLDBERG)"
-SUBMENU_CONFIG="========================================
-            STEAMSH SETTINGS
-========================================
+SUBMENU_CONFIG_CREDITS="SteamSH V2.1.1 (POWERED BY UMU & GOLDBERG)"
+SUBMENU_CONFIG="============================================
+              STEAMSH SETTINGS
+============================================
 1- Change language
 2- Change Steam nickname
 3- Manage SteamSH shortcuts
 4- Update SteamSH
 5- Uninstall SteamSH
 0- Back to main menu
-========================================"
+============================================"
 
 MENU_UPDATER="Update SteamSH?"
 
-MENU_UNI="=============================================
-                 Uninstaller
-=============================================
+MENU_UNI="===========================================
+                Uninstaller
+===========================================
 1- Partial SteamSH uninstall (SAFE)
 2- COMPLETE SteamSH uninstall
 3- Uninstall ALL games and prefixes
 0- Back to menu
-============================================="
+==========================================="
 
 MENU_UNI_NOTE="This option will delete only SteamSH (keeping your games, saves, prefixes, and mods intact)"
 MENU_UNI_NOTE2="Note that this option will delete SteamSH, ALL installed games,

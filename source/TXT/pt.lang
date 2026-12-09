@@ -39,17 +39,17 @@ MENU_2="---------------------------------------
 
 MENU_ERROR="O arquivo da instância não foi encontrado em"
 
-SUBMENU_CONFIG_CREDITS="SteamSH V2.1 (POWERED BY UMU & GOLDBERG)"
-SUBMENU_CONFIG="========================================
-        CONFIGURAÇÕES DO STEAMSH
-========================================
+SUBMENU_CONFIG_CREDITS="SteamSH V2.1.1 (POWERED BY UMU & GOLDBERG)"
+SUBMENU_CONFIG="==========================================
+         CONFIGURAÇÕES DO STEAMSH
+==========================================
 1- Alterar Linguagem
 2- Alterar nickname Steam
 3- Gerenciar atalhos do SteamSH
 4- Atualizar SteamSH
 5- Desinstalar SteamSH
 0- Voltar ao menu principal
-========================================"
+=========================================="
 
 MENU_UPDATER="Atualizar o SteamSH?"
 
