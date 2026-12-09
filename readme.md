@@ -11,7 +11,7 @@ With this update, I already see that SteamSH is usable on a daily basis.
 To download or update automatically you can use:
 
 ```bash
-curl -fsSL https://githubusercontent.com | bash
+curl -fsSL https://raw.githubusercontent.com/Thallysmml/SteamSH/main/installer.sh | bash
 ```
 
 This is only possible thanks to tools like `UMU` and `Goldberg Emulator` (Both licenses are in the root directory).
@@ -49,7 +49,7 @@ Con esta actualización ya veo que SteamSH es utilizable en el día a día.
 Para descargar o actualizar automáticamente puedes usar:
 
 ```bash
-curl -fsSL https://githubusercontent.com | bash
+curl -fsSL https://raw.githubusercontent.com/Thallysmml/SteamSH/main/installer.sh | bash
 ```
 
 Esto solo es posible gracias a herramientas como `UMU` y `Goldberg Emulator` (Ambas licencias están en la raíz).
@@ -87,7 +87,7 @@ Com essa atualização eu já enxergo que o SteamSH é utilizável no dia a dia.
 Para baixar ou atualizar automaticamente você pode usar:
 
 ```bash
-curl -fsSL https://githubusercontent.com | bash
+curl -fsSL https://raw.githubusercontent.com/Thallysmml/SteamSH/main/installer.sh | bash
 ```
 
 Isso aqui só é possível por conta de ferramentas como o `UMU` e o `Goldberg Emulator` (Ambas as licenças estão na raiz).
