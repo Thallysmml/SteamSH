@@ -54,7 +54,7 @@ case "$OPTION" in
 		read -p "$MODS_DEL_CONFIRM2 $YES_NOT: " OPTION
 			if [[ "$OPTION" == [YySs] ]]; then
 				read -p "$MODS_DEL_CONFIRM3 " DELETE
-					if [[ "$DELETE" == $DELETEMODS ]]; then
+					if [[ "$DELETE" == "$DELETEMODS" ]]; then
 						rm -rf "$MODS_DIR/steam_settings/mods"
 						break
 					else

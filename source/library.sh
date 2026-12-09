@@ -29,10 +29,25 @@ source "$SOURCE/engine.sh"
 		else
 			FINAL_CMD="$CMD $ARGS"
 		fi
+
+		if [ "$PLATFORM" == "Linux" ]; then
+			LINUX_PREFIX="$ROOT/linuxprefix/$GAME_DIR"
+			GOLDBERGL_SETTINGS="$LINUX_PREFIX/data/GSE Saves/settings"
+			mkdir -p "$LINUX_PREFIX/data" "$LINUX_PREFIX/config" "$GOLDBERGL_SETTINGS"
+			
+			(
+				export XDG_DATA_HOME="$LINUX_PREFIX/data"
+				export XDG_CONFIG_HOME="$LINUX_PREFIX/config"
+				ln -sf "$GOLD/name/configs.user.ini" "$GOLDBERGL_SETTINGS/configs.user.ini"
+				cd "$(dirname "$TARGET")" && eval "$FINAL_CMD"
+			)
+		else
+			GOLDBERGW_SETTINGS="$UMU/prefixes/$GAME_DIR/drive_c/users/steamuser/AppData/Roaming/GSE Saves/settings"
+			mkdir -p "$GOLDBERGW_SETTINGS"
+			ln -sf "$GOLD/name/configs.user.ini" "$GOLDBERGW_SETTINGS/configs.user.ini"
 			(cd "$(dirname "$TARGET")" && eval "$FINAL_CMD")
-
-
-	}
+		fi
+			}
 	
 	suboption_game(){
 	
@@ -122,9 +137,19 @@ source "$SOURCE/engine.sh"
 									sed -i "/^${APPID}|/d" "$GAMES/library.conf"
 									unset DELETEGAME
 										if [[ "$DELETEPFX" == [YySs] ]]; then
-											rm -rf "$UMU/prefixes/$GAME_DIR"
+											if [ "$PLATFORM" == "Linux" ]; then
+												rm -rf "$ROOT/linuxprefix/$GAME_DIR"
+											fi
+											if [ "$PLATFORM" == "Windows" ]; then
+												rm -rf "$UMU/prefixes/$GAME_DIR"
+											fi
 										elif [[ "$DELETEPFX" == [Nn] ]]; then
-											echo "$LIB_PFX$UMU/prefixes/$GAME_DIR"
+											if [ "$PLATFORM" == "Windows" ]; then
+												echo "$LIB_PFX$UMU/prefixes/$GAME_DIR"
+											fi
+											if [ "$PLATFORM" == "Linux" ]; then
+												echo "$LIB_PFX$ROOT/linuxprefix/$GAME_DIR"
+											fi
 										fi
 									unset DELETEPFX
 									read -p "$ENTER_MENU"

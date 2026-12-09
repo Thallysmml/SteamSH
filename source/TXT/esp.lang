@@ -43,7 +43,7 @@ MENU_2="---------------------------------------
 
 MENU_ERROR="El archivo de la instancia no se encontró en"
 
-SUBMENU_CONFIG_CREDITS="SteamSH V2.0 (POWERED BY UMU & GOLDBERG)"
+SUBMENU_CONFIG_CREDITS="SteamSH V2.1 (POWERED BY UMU & GOLDBERG)"
 SUBMENU_CONFIG="========================================
         CONFIGURACIÓN DE STEAMSH
 ========================================

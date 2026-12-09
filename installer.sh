@@ -8,14 +8,15 @@ DEP_MAIN="$HOME/Games/SteamSH_deprecated"
 MAIN_PREFIXES="$HOME/Games/SteamSH/wineprefix/umu/prefixes"
 MAIN_GAMES="$HOME/Games/SteamSH/library"
 MAIN_CONFIGPATH="$HOME/Games/SteamSH/source/TXT/configpath.conf"
+MAIN_LINUXPREFIX="$HOME/Games/SteamSH/linuxprefix"
 
 DEP_PREFIXES="$HOME/Games/SteamSH_deprecated/wineprefix/umu/prefixes"
 DEP_GAMES="$HOME/Games/SteamSH_deprecated/library"
 DEP_CONFIGPATH="$HOME/Games/SteamSH_deprecated/source/TXT/configpath.conf"
+DEP_LINUXPREFIX="$HOME/Games/SteamSH_deprecated/linuxprefix"
 
 		URL="$(curl -s "https://api.github.com/repos/Thallysmml/SteamSH/releases/latest" | grep '"tarball_url":' | cut -d '"' -f 4)"
 		curl -L "$URL" -o steamsh.tar.gz
-		[ ! -d "$HOME/.local/bin" ] && mkdir -p "$HOME/.local/bin"
 		
 		if [ ! -s "steamsh.tar.gz" ]; then
 			echo "Download failed! Check your internet connection."
@@ -24,31 +25,44 @@ DEP_CONFIGPATH="$HOME/Games/SteamSH_deprecated/source/TXT/configpath.conf"
 		fi
 		
 		if [ -d "$HOME/Games/SteamSH" ]; then
-			mv "$MAIN" "$DEP_MAIN"
-			mkdir -p "$MAIN"
-			tar -xzf steamsh.tar.gz -C $HOME/Games/SteamSH --strip-components=1
-			if [ -d "$DEP_GAMES" ] && [ -d "$DEP_PREFIXES" ] && [ -f $DEP_CONFIGPATH ]; then
+			if [ -d "$MAIN_GAMES" ] && [ -d "$MAIN_PREFIXES" ] && [ -f "$MAIN_CONFIGPATH" ] && { ! grep -q '^VERSION=' "$MAIN_CONFIGPATH" || [ -d "$MAIN_LINUXPREFIX" ]; }; then
+				mv "$MAIN" "$DEP_MAIN"
+				mkdir -p "$MAIN"
+				tar -xzf steamsh.tar.gz -C "$HOME/Games/SteamSH" --strip-components=1
+
 				rm -rf "$MAIN_PREFIXES"
 				mv "$DEP_PREFIXES" "$MAIN_PREFIXES"
 				rm -rf "$MAIN_GAMES"
 				mv "$DEP_GAMES" "$MAIN_GAMES"
 				rm -rf "$MAIN_CONFIGPATH"
 				mv "$DEP_CONFIGPATH" "$MAIN_CONFIGPATH"
+
+					if [ -d "$DEP_LINUXPREFIX" ]; then
+						rm -rf "$MAIN_LINUXPREFIX"
+						mv "$DEP_LINUXPREFIX" "$MAIN_LINUXPREFIX"
+					fi
+
 				rm -rf steamsh.tar.gz
-				rm -rf "$HOME/Games/SteamSH_deprecated"
+				rm -rf "$DEP_MAIN"
+				[ ! -d "$HOME/.local/bin" ] && mkdir -p "$HOME/.local/bin"
 				ln -sf "$HOME/Games/SteamSH/ini.sh" "$HOME/.local/bin/steamsh"
 				chmod +x "$HOME/Games/SteamSH/ini.sh"
 			else
+				rm -f steamsh.tar.gz
 				echo "Something went wrong, try to make a clean install"
+				exit 1
 			fi
 		else
-				mkdir -p "$HOME/Games/SteamSH"
-				tar -xzf steamsh.tar.gz -C $HOME/Games/SteamSH --strip-components=1
-				ln -sf "$HOME/Games/SteamSH/ini.sh" "$HOME/.local/bin/steamsh"
-				rm -rf steamsh.tar.gz
-				chmod +x "$HOME/Games/SteamSH/ini.sh"
+			mkdir -p "$HOME/Games/SteamSH"
+			tar -xzf steamsh.tar.gz -C "$HOME/Games/SteamSH" --strip-components=1
+			[ ! -d "$HOME/.local/bin" ] && mkdir -p "$HOME/.local/bin"
+			ln -sf "$HOME/Games/SteamSH/ini.sh" "$HOME/.local/bin/steamsh"
+			rm -rf steamsh.tar.gz
+			chmod +x "$HOME/Games/SteamSH/ini.sh"
 		fi
 		
+		sed -i 's|^VERSION=.*|VERSION="2.1"|' "$MAIN_CONFIGPATH"
+		grep -q '^VERSION=' "$MAIN_CONFIGPATH" || printf '\nVERSION="2.1"\n' >> "$MAIN_CONFIGPATH"
 		exec "$HOME/Games/SteamSH/ini.sh" < /dev/tty
 }
 

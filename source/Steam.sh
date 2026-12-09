@@ -32,7 +32,7 @@ case "$OPTION" in
 	read -p "$MENU_UPDATER $YES_NOT: " OPTION
 
 	if [[ "$OPTION" == [YySs] ]]; then
-		installer_func
+		curl -fsSL https://raw.githubusercontent.com/Thallysmml/SteamSH/main/installer.sh | bash
 		continue
 	elif [[ "$OPTION" == [Nn] ]]; then
 		continue
@@ -53,7 +53,7 @@ unset OPTION
 while true; do
 clear
 echo "$MENU"
-echo -e "SteamSH V2.0 | $USER: \033[0;32m$USER_STEAM\033[0m"
+echo -e "SteamSH V$VERSION | $USER: \033[0;32m$USER_STEAM\033[0m"
 echo "$MENU_2"
 read -p "$CHOOSE " OPTION
 

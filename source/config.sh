@@ -31,7 +31,7 @@ SECOND="$SOURCE/downloader.sh"
 FOURTH="$SOURCE/mods.sh"
 THIRD="$SOURCE/library.sh"
 FIFTH="$SOURCE/cli.sh"
-GOLD="$(dirname "$SOURCE")/wineprefix/goldberg"
+GOLD="$(dirname "$SOURCE")/goldberg"
 UMU="$(dirname "$SOURCE")/wineprefix/umu"
 GAMES="$(dirname "$SOURCE")/library"
 
@@ -244,7 +244,8 @@ while true; do
 	
 		if [[ "$OPTION" == [YySs] ]]; then
 			sed -i "s|^USER_STEAM=.*|USER_STEAM=\"$USER_STEAM\"|" "$SOURCE/TXT/configpath.conf"
-			sleep 1
+			mkdir -p "$GOLD/name"
+			printf "[user::general]\naccount_name=%s\n" "$USER_STEAM" > "$GOLD/name/configs.user.ini"
 			break
 			
 		elif [[ "$OPTION" == [Nn] ]]; then
@@ -347,7 +348,7 @@ case "$OPTION" in
 		dry_func
 		
 		if [[ "$REMOVE" == "true" ]]; then
-			rm -rf "$GAMES"/* "$UMU/prefixes"/*
+			rm -rf "$GAMES"/* "$UMU/prefixes"/* "$ROOT/linuxprefix"/*
 			touch "$GAMES/library.conf"
 		else
 			continue
