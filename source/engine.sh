@@ -3,7 +3,8 @@
 suboption_goldberg(){
 
 while true; do
-				read -p "$ENG_GOLDOPT " OPTION
+			unset OPTION
+			read -p "$ENG_GOLDOPT " OPTION
 				
 			if [[ "$OPTION" == [YySs] ]]; then
 				break

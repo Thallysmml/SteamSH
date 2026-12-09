@@ -43,7 +43,7 @@ MENU_2="---------------------------------------
 
 MENU_ERROR="The instance file was not found in"
 
-SUBMENU_CONFIG_CREDITS="SteamSH V2.0 (POWERED BY UMU & GOLDBERG)"
+SUBMENU_CONFIG_CREDITS="SteamSH V2.1 (POWERED BY UMU & GOLDBERG)"
 SUBMENU_CONFIG="========================================
             STEAMSH SETTINGS
 ========================================

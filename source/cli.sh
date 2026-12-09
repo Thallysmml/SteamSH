@@ -69,9 +69,17 @@ case "$1" in
 				rm -rf "$GAMES/$GAME_DIR"
 				sed -i "/^${APPID}|/d" "$GAMES/library.conf"
 				if [[ "$DELETEPFX" == [YySs] ]]; then
-					rm -rf "$UMU/prefixes/$GAME_DIR"
+					if [ "$PLATFORM" == "Linux" ]; then
+						rm -rf "$ROOT/linuxprefix/$GAME_DIR"
+					elif [ "$PLATFORM" == "Windows" ]; then
+						rm -rf "$UMU/prefixes/$GAME_DIR"
+					fi
 				elif [[ "$DELETEPFX" == [Nn] ]]; then
-					echo "$LIB_PFX$UMU/prefixes/$GAME_DIR"
+					if [ "$PLATFORM" == "Linux" ]; then
+						echo "$LIB_PFX$ROOT/linuxprefix/$GAME_DIR"
+					elif [ "$PLATFORM" == "Windows" ]; then
+						echo "$LIB_PFX$UMU/prefixes/$GAME_DIR"
+					fi
 				fi
 			else
 				echo "$GLOBAL_SEC"
@@ -83,10 +91,10 @@ case "$1" in
 		installer_func
 	;;
 	-v|--version)
-		echo "SteamSH V2.0"
+		echo "SteamSH V$VERSION"
 	;;
 	-h|--help)
-		echo "SteamSH V2.0 - CLI"
+		echo "SteamSH V$VERSION - CLI"
 		echo ""
 		echo "Usage: steamsh [OPTION] [APPID]"
 		echo ""
