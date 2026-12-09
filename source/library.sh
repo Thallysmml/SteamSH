@@ -32,22 +32,28 @@ source "$SOURCE/engine.sh"
 
 		if [ "$PLATFORM" == "Linux" ]; then
 			LINUX_PREFIX="$ROOT/linuxprefix/$GAME_DIR"
-			GOLDBERGL_SETTINGS="$LINUX_PREFIX/data/GSE Saves/settings"
+			GOLDBERGL_SETTINGS="$LINUX_PREFIX/data/Goldberg SteamEmu Saves/settings"
 			mkdir -p "$LINUX_PREFIX/data" "$LINUX_PREFIX/config" "$GOLDBERGL_SETTINGS"
 			
+			for file in "$GOLD/name/"*; do
+				[ -f "$file" ] && ln -sf "$file" "$GOLDBERGL_SETTINGS/$(basename "$file")"
+			done
+
 			(
 				export XDG_DATA_HOME="$LINUX_PREFIX/data"
 				export XDG_CONFIG_HOME="$LINUX_PREFIX/config"
-				ln -sf "$GOLD/name/configs.user.ini" "$GOLDBERGL_SETTINGS/configs.user.ini"
 				cd "$(dirname "$TARGET")" && eval "$FINAL_CMD"
 			)
 		else
-			GOLDBERGW_SETTINGS="$UMU/prefixes/$GAME_DIR/drive_c/users/steamuser/AppData/Roaming/GSE Saves/settings"
+			GOLDBERGW_SETTINGS="$UMU/prefixes/$GAME_DIR/drive_c/users/steamuser/AppData/Roaming/Goldberg SteamEmu Saves/settings"
 			mkdir -p "$GOLDBERGW_SETTINGS"
-			ln -sf "$GOLD/name/configs.user.ini" "$GOLDBERGW_SETTINGS/configs.user.ini"
+			for file in "$GOLD/name/"*; do
+				[ -f "$file" ] && ln -sf "$file" "$GOLDBERGW_SETTINGS/$(basename "$file")"
+			done
 			(cd "$(dirname "$TARGET")" && eval "$FINAL_CMD")
 		fi
-			}
+	}
+
 	
 	suboption_game(){
 	
