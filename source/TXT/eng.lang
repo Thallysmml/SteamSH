@@ -30,9 +30,7 @@ DESKTOP_INI_DELETE2="You already have a desktop shortcut, do you want to delete 
 
 #MAIN MENU
 
-MENU="=======================================
-          STEAM GAME MANAGER
-======================================="
+MENU="======================================="
 MENU_2="---------------------------------------
 1- Install new games
 2- Library
@@ -43,7 +41,8 @@ MENU_2="---------------------------------------
 
 MENU_ERROR="The instance file was not found in"
 
-SUBMENU_CONFIG_CREDITS="SteamSH V2.1.1 (POWERED BY UMU & GOLDBERG)"
+SUBMENU_CONFIG_CREDITS="SteamSH V"
+SUBMENU_CONFIG_CREDITS2="(POWERED BY UMU & GOLDBERG)"
 SUBMENU_CONFIG="============================================
               STEAMSH SETTINGS
 ============================================

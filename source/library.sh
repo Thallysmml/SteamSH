@@ -123,20 +123,24 @@ source "$SOURCE/engine.sh"
 				else
 					suboption_game
 				fi
+				
+				echo ""
+				read -p "$ENTER_MENU"
+				clear
 			;;
 			2)	
 				while true; do
-				read -p "$LIB_UPD " CONFIRM
-					if [[ "$CONFIRM" == [YySs] ]]; then
+				unset OPTION
+				read -p "$LIB_UPD " OPTION
+					if [[ "$VALUE" == [YySs] ]]; then
 						unset OPTION
 						submenu_upd
 						break
 					
-					elif [[ "$CONFIRM" == [Nn] ]]; then
+					elif [[ "$VALUE" == [Nn] ]]; then
 						break
 					else
-						echo "$INVALID_VALUE"
-						read -p "$ENTER_MENU"
+						invalid_func
 					fi
 				done
 			;;
@@ -176,8 +180,7 @@ source "$SOURCE/engine.sh"
 						break
 					
 					else 
-						echo "$INVALID_VALUE"
-						read -p "$ENTER_RETRY"
+						invalid_func
 					fi
 				done
 				return
@@ -199,15 +202,13 @@ source "$SOURCE/engine.sh"
 								update_conf
 								break
 							else
-								echo "$INVALID_VALUE"
-								read -p "$ENTER_RETRY"
+								invalid_func
 								continue
 							fi
 					elif [[ "$OPTION" == [Nn] ]]; then
 						break
 					else
-						echo "$INVALID_VALUE"
-						read -p "$ENTER_RETRY"
+						invalid_func
 						continue
 					fi
 				done
@@ -224,16 +225,14 @@ source "$SOURCE/engine.sh"
 						elif [[ "$OPTION" == [Nn] ]]; then
 							break
 						else
-							echo "$INVALID_VALUE"
-							read -p "$ENTER_RETRY"
+							invalid_func
 							continue
 						fi
 				done
 				continue
 			;;
 			*)
-				echo "$INVALID_VALUE"
-				read -p "$ENTER_RETRY"
+				invalid_func
 				clear
 				continue
 		esac
@@ -249,14 +248,7 @@ clear
 echo "$LIB_DECO"
 echo "$LIB_NAME"
 echo "$LIB_DECO"
-
-SORTED_LIB=$(grep '^[0-9]' "$GAMES/library.conf" | sort -t'|' -k2,2f)
-	if [ -z "$SORTED_LIB" ]; then
-		echo "$LIB_NONE"
-	else
-		echo "$SORTED_LIB" | cut -d'|' -f2 | nl -w1 -s '- '
-	fi
-
+lib_print
 echo "$LIB_BACKTO"
 echo "$LIB_DECO"
 
@@ -268,26 +260,11 @@ case "$OPTION" in
 		exec "$FIRST"
 	;;
 	""|*[!0-9]*)		
-		echo "$INVALID_VALUE"
-		read -p "$ENTER_RETRY"
+		invalid_func
 		continue
 	;;
 	*)
-		LINE=$(echo "$SORTED_LIB" | sed -n "${OPTION}p")
-		
-			if [ -z "$LINE" ]; then
-				echo "$INVALID_VALUE"
-				read -p "$ENTER_RETRY"
-				continue
-			fi
-		
-		APPID=$(echo "$LINE" | cut -d'|' -f1)
-		GAME_NAME=$(echo "$LINE" | cut -d'|' -f2)
-		PLATFORM=$(echo "$LINE" | cut -d'|' -f3)
-		CUSTOM_EXE=$(echo "$LINE" | cut -d'|' -f4)
-		ARGS=$(echo "$LINE" | cut -d'|' -f5)
-		GAME_DIR="$(echo "$GAME_NAME" | tr -d ':/\\*?"<>|&')"
-		
+		game_selection
 		submenu_lib
 		continue
 	;;

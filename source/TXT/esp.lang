@@ -30,9 +30,7 @@ DESKTOP_INI_DELETE2="Ya tienes un acceso directo en el escritorio, ¿deseas elim
 
 #MENU PRINCIPAL
 
-MENU="=======================================
-       GESTOR DE JUEGOS DE STEAM
-======================================="
+MENU="======================================="
 MENU_2="---------------------------------------
 1- Instalar nuevos juegos
 2- Biblioteca
@@ -43,7 +41,8 @@ MENU_2="---------------------------------------
 
 MENU_ERROR="El archivo de la instancia no se encontró en"
 
-SUBMENU_CONFIG_CREDITS="SteamSH V2.1.1 (POWERED BY UMU & GOLDBERG)"
+SUBMENU_CONFIG_CREDITS="SteamSH V"
+SUBMENU_CONFIG_CREDITS2="(POWERED BY UMU & GOLDBERG)"
 SUBMENU_CONFIG="==========================================
          CONFIGURACIÓN DE STEAMSH
 ==========================================

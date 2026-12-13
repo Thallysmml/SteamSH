@@ -1,6 +1,6 @@
 <p align="center">
   <img src="source/TXT/icon.png" alt="SteamSH Logo" width="120">
-<p>
+</p>
   
 # English
 
@@ -38,6 +38,7 @@ Note: This command lasts until the next reboot. To make it permanent, create a f
 * **CLI Arguments Support:** Launch games (`steamsh -p <appid>`), list your library (`steamsh -l`), and manage everything directly from the terminal without opening the interactive menu.
 * **Desktop Integration:** Automatically creates `.desktop` shortcuts in your app menu and desktop, plus a global `steamsh` command in `~/.local/bin`.
 * **Automated Mods & Goldberg Integration:** Batch-download Steam Workshop mods via `SteamCMD` and automatically configure them with `Goldberg Emulator`.
+* **Linux Game Prefixes:** Organizes your Linux games in the `linuxprefix` folder at the root of `SteamSH`.
 
 --------------------------------------------------------------------------------------------------------------------------------------
 
@@ -77,6 +78,7 @@ Nota: Este comando es válido hasta el próximo reinicio. Para hacerlo permanent
 * **Soporte de Argumentos CLI:** Lanza juegos (`steamsh -p <appid>`), lista tu biblioteca (`steamsh -l`) y gestiona todo directamente desde la terminal sin abrir el menú interactivo.
 * **Integración con el Escritorio:** Crea automáticamente accesos directos `.desktop` en tu menú de aplicaciones y escritorio, además de un comando global `steamsh` en `~/.local/bin`.
 * **Mods Automatizados e Integración con Goldberg:** Descarga mods de Steam Workshop por lotes a través de `SteamCMD` y configúralos automáticamente con `Goldberg Emulator`.
+* **Prefijos de juegos de Linux:** Organiza tus juegos de Linux en la carpeta `linuxprefix` en la raíz de `SteamSH`.
 
 --------------------------------------------------------------------------------------------------------------------------------------
 
@@ -116,6 +118,7 @@ Nota: Esse comando vale até a próxima reinicialização. Para tornar permanent
 * **Suporte a Argumentos CLI:** Inicie jogos (`steamsh -p <appid>`), liste sua biblioteca (`steamsh -l`) e gerencie tudo direto pelo terminal sem abrir o menu interativo.
 * **Integração com o Desktop:** Cria automaticamente atalhos `.desktop` no seu menu de aplicativos e área de trabalho, além de um comando global `steamsh` em `~/.local/bin`.
 * **Mods Automatizados e Integração com Goldberg:** Baixe mods da Oficina Steam em lote via `SteamCMD` e configure-os automaticamente com o `Goldberg Emulator`.
+* **Prefixo de jogos Linux:** Organiza seus jogos Linux na pasta `linuxprefix` na raíz do `SteamSH`.
 
 --------------------------------------------------------------------------------------------------------------------------------------
 

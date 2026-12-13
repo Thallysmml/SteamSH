@@ -26,9 +26,7 @@ DESKTOP_INI_DELETE2="Você já possui atalho para a área de trabalho, deseja ap
 
 #MENU PRINCIPAL
 
-MENU="=======================================
-      GERENCIADOR DE JOGOS STEAM
-======================================="
+MENU="======================================="
 MENU_2="---------------------------------------
 1- Instalar novos jogos
 2- Biblioteca
@@ -39,7 +37,8 @@ MENU_2="---------------------------------------
 
 MENU_ERROR="O arquivo da instância não foi encontrado em"
 
-SUBMENU_CONFIG_CREDITS="SteamSH V2.1.1 (POWERED BY UMU & GOLDBERG)"
+SUBMENU_CONFIG_CREDITS="SteamSH V"
+SUBMENU_CONFIG_CREDITS2="(POWERED BY UMU & GOLDBERG)"
 SUBMENU_CONFIG="==========================================
          CONFIGURAÇÕES DO STEAMSH
 ==========================================

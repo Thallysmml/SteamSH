@@ -21,8 +21,7 @@ case "$OPTION" in
 	while true; do
 		read -p "$MODS_APPIDS " MODS
 			if [[ -z "$MODS" || ! "$MODS" =~ ^[0-9\ ]+$ ]]; then
-				echo "$INVALID_VALUE"
-				read -p "$ENTER_RETRY"
+				invalid_func
 				continue
 			else
 				ARGS=""
@@ -58,22 +57,19 @@ case "$OPTION" in
 						rm -rf "$MODS_DIR/steam_settings/mods"
 						break
 					else
-						echo "$INVALID_VALUE"
-						read -p "$ENTER_RETRY"
+						invalid_func
 						continue
 					fi
 			elif [[ "$OPTION" == [Nn] ]]; then
 				break
 			else
-				echo "$INVALID_VALUE"
-				read -p "$ENTER_RETRY"
+				invalid_func
 				continue
 			fi
 	done
 	;;
 	*)
-		echo "$INVALID_VALUE"
-		read -p "$ENTER_MENU"
+		invalid_func
 		continue
 	;;
 esac
@@ -89,12 +85,7 @@ while true; do
 clear
 
 echo "$MODS_MENU"
-SORTED_LIB=$(grep '^[0-9]' "$GAMES/library.conf" | sort -t'|' -k2,2f)
-	if [ -z "$SORTED_LIB" ]; then
-		echo "$LIB_NONE"
-	else
-		echo "$SORTED_LIB" | cut -d'|' -f2 | nl -w1 -s '- '
-	fi
+lib_print
 echo "$MODS_MENU2"
 
 read -p "$CHOOSE " OPTION
@@ -104,25 +95,11 @@ case "$OPTION" in
 		exec "$FIRST"
 	;;
 	""|*[!0-9]*)
-		echo "$INVALID_VALUE"
-		read -p "$ENTER_RETRY"
+		invalid_func
 		continue
 	;;
 	*)
-		LINE=$(echo "$SORTED_LIB" | sed -n "${OPTION}p")
-		
-			if [ -z "$LINE" ]; then
-				echo "$INVALID_VALUE"
-				read -p "$ENTER_RETRY"
-				continue
-			fi
-		
-		APPID=$(echo "$LINE" | cut -d'|' -f1)
-		GAME_NAME=$(echo "$LINE" | cut -d'|' -f2)
-		PLATFORM=$(echo "$LINE" | cut -d'|' -f3)
-		CUSTOM_EXE=$(echo "$LINE" | cut -d'|' -f4)
-		ARGS=$(echo "$LINE" | cut -d'|' -f5)
-		GAME_DIR="$(echo "$GAME_NAME" | tr -d ':/\\*?"<>|&')"
+			game_selection
 			
 			if find "$GAMES/$GAME_DIR" -name "*.bak" | grep -q .; then
 				submenu_mods
@@ -140,8 +117,7 @@ case "$OPTION" in
 						read -p "$ENTER_MENU"
 						break
 					else
-						echo "$INVALID_VALUE"
-						read -p "$ENTER_RETRY"
+						invalid_func
 						continue
 					fi
 				done

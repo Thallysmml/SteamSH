@@ -11,7 +11,7 @@ while true; do
 unset OPTION
 
 clear
-echo -e "\033[1;36m$SUBMENU_CONFIG_CREDITS\033[0m"
+echo -e "\033[1;36m$SUBMENU_CONFIG_CREDITS$VERSION $SUBMENU_CONFIG_CREDITS2\033[0m"
 echo "$SUBMENU_CONFIG"
 read -p "$CHOOSE " OPTION
 
@@ -37,13 +37,16 @@ case "$OPTION" in
 	elif [[ "$OPTION" == [Nn] ]]; then
 		continue
 	else
-		echo "$INVALID_VALUE"
-		read -p "$ENTER_MENU"
+		invalid_func
 		continue
 	fi
 	;;
 	5)
 		uninstaller_func
+	;;
+	*)
+		invalid_func
+		continue
 	;;
 esac
 done
@@ -62,31 +65,31 @@ case "$OPTION" in
 		exit 0
 	;;
 	1)
-	if [ -f "$SECOND" ]; then
-		clear
-		exec "$SECOND"
-	else
-		echo "$MENU_ERROR $SOURCE"
-		read -p "$ENTER_RETRY"
-	fi
+		if [ -f "$SECOND" ]; then
+			clear
+			exec "$SECOND"
+		else
+			echo "$MENU_ERROR $SOURCE"
+			read -p "$ENTER_RETRY"
+		fi
 	;;
 	2)
-	if [ -f "$THIRD" ]; then
-		clear
-		exec "$THIRD"
-	else
-		echo "$MENU_ERROR $SOURCE"
-		read -p "$ENTER_RETRY"
-	fi
+		if [ -f "$THIRD" ]; then
+			clear
+			exec "$THIRD"
+		else
+			echo "$MENU_ERROR $SOURCE"
+			read -p "$ENTER_RETRY"
+		fi
 	;;
 	3)	
-	if [ -f "$FOURTH" ]; then
-		clear
-		exec "$FOURTH"
-	else
-		echo "$MENU_ERROR $SOURCE"
-		read -p "$ENTER_RETRY"
-	fi
+		if [ -f "$FOURTH" ]; then
+			clear
+			exec "$FOURTH"
+		else
+			echo "$MENU_ERROR $SOURCE"
+			read -p "$ENTER_RETRY"
+		fi
 	;;
 	4)
 	submenu_config
@@ -94,15 +97,16 @@ case "$OPTION" in
 	"$USER_STEAM")
 		echo "Esse é seu nome =)"
 		sleep 2
-		continue
 	;;
 	"Lindo")
 		echo "Obrigado, você tbm é lindo(a)"
 		sleep 2
-		continue
 	;;
-	*)	echo "$INVALID_VALUE"
-		read -p "$ENTER_RETRY"
+	"Bobão")
+		echo "Você que é bobão!"
+		sleep 2
+	;;
+	*)	invalid_func
 		;;
 esac
 

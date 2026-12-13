@@ -13,8 +13,7 @@ while true; do
 				break
 				clear
 			else
-				echo "$INVALID_VALUE"
-				read -p "$ENTER_RETRY"
+				invalid_func
 				continue
 			fi
 		done
@@ -83,8 +82,7 @@ submenu_eng(){ GAME_NAME=$(curl -s "https://store.steampowered.com/api/appdetail
 			elif [[ "$OPTION" == [Nn] ]]; then
 				return
 			else
-				echo "$INVALID_VALUE"
-        			read -p "$ENTER_RETRY"
+				invalid_func
         			clear
 			fi
 		done
@@ -100,8 +98,7 @@ submenu_eng(){ GAME_NAME=$(curl -s "https://store.steampowered.com/api/appdetail
 				break
 				
 			else
-				echo "$INVALID_VALUE"
-				read -p "$ENTER_RETRY"
+				invalid_func
 				clear
 			fi
 		done

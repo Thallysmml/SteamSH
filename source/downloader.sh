@@ -18,8 +18,7 @@ case "$APPID" in
 		exec "$FIRST"
 	;;
 	""|*[!0-9]*)
-		echo "$INVALID_VALUE"
-		read -p "$ENTER_RETRY"
+		invalid_func
 		continue
 	;;
 	*)

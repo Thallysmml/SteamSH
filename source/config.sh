@@ -35,6 +35,34 @@ GOLD="$(dirname "$SOURCE")/goldberg"
 UMU="$(dirname "$SOURCE")/wineprefix/umu"
 GAMES="$(dirname "$SOURCE")/library"
 
+invalid_func(){
+		echo "$INVALID_VALUE"
+		read -p "$ENTER_RETRY"
+}
+
+lib_print(){
+	SORTED_LIB=$(grep '^[0-9]' "$GAMES/library.conf" | sort -t'|' -k2,2f)
+		if [ -z "$SORTED_LIB" ]; then
+			echo "$LIB_NONE"
+		else
+			echo "$SORTED_LIB" | cut -d'|' -f2 | nl -w1 -s '- '
+		fi
+}
+game_selection(){
+		LINE=$(echo "$SORTED_LIB" | sed -n "${OPTION}p")
+		
+			if [ -z "$LINE" ]; then
+				invalid_func
+				continue
+			fi
+		
+		APPID=$(echo "$LINE" | cut -d'|' -f1)
+		GAME_NAME=$(echo "$LINE" | cut -d'|' -f2)
+		PLATFORM=$(echo "$LINE" | cut -d'|' -f3)
+		CUSTOM_EXE=$(echo "$LINE" | cut -d'|' -f4)
+		ARGS=$(echo "$LINE" | cut -d'|' -f5)
+		GAME_DIR="$(echo "$GAME_NAME" | tr -d ':/\\*?"<>|&')"
+}
 language_func(){
 
 while true; do
