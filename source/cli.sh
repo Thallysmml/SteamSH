@@ -71,8 +71,6 @@ case "$1" in
 				unset_func
 				exit 0
 			else
-				echo "$GLOBAL_SEC"
-				sleep 2
 				unset_func
 				exit 0
 			fi
