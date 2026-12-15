@@ -6,10 +6,8 @@ source "$SCRIPT_DIR/config.sh"
 source "$INSTALLER"
 
 submenu_config(){
-
+local OPTION
 while true; do
-unset OPTION
-
 clear
 echo -e "\033[1;36m$SUBMENU_CONFIG_CREDITS$VERSION $SUBMENU_CONFIG_CREDITS2\033[0m"
 echo "$SUBMENU_CONFIG"
@@ -30,16 +28,9 @@ case "$OPTION" in
 	;;
 	4)	
 	read -p "$MENU_UPDATER $YES_NOT: " OPTION
-
-	if [[ "$OPTION" == [YySs] ]]; then
-		curl -fsSL https://raw.githubusercontent.com/Thallysmml/SteamSH/main/installer.sh | bash
-		continue
-	elif [[ "$OPTION" == [Nn] ]]; then
-		continue
-	else
-		invalid_func
-		continue
-	fi
+	[[ "$OPTION" == [YySs] ]] && curl -fsSL https://raw.githubusercontent.com/Thallysmml/SteamSH/main/installer.sh | bash
+	[[ "$OPTION" != [YySsNn] ]] && invalid_func && continue
+	continue
 	;;
 	5)
 		uninstaller_func
@@ -65,31 +56,16 @@ case "$OPTION" in
 		exit 0
 	;;
 	1)
-		if [ -f "$SECOND" ]; then
-			clear
-			exec "$SECOND"
-		else
-			echo "$MENU_ERROR $SOURCE"
-			read -p "$ENTER_RETRY"
-		fi
+		[ ! -f "$SECOND" ] && echo "$MENU_ERROR $SOURCE" && read -p "$ENTER_RETRY" && continue
+		exec "$SECOND"
 	;;
 	2)
-		if [ -f "$THIRD" ]; then
-			clear
-			exec "$THIRD"
-		else
-			echo "$MENU_ERROR $SOURCE"
-			read -p "$ENTER_RETRY"
-		fi
+		[ ! -f "$THIRD" ] && echo "$MENU_ERROR $SOURCE" && read -p "$ENTER_RETRY" && continue
+		exec "$THIRD"
 	;;
 	3)	
-		if [ -f "$FOURTH" ]; then
-			clear
-			exec "$FOURTH"
-		else
-			echo "$MENU_ERROR $SOURCE"
-			read -p "$ENTER_RETRY"
-		fi
+		[ ! -f "$FOURTH" ] && echo "$MENU_ERROR $SOURCE" && read -p "$ENTER_RETRY" && continue
+		exec "$FOURTH"
 	;;
 	4)
 	submenu_config
@@ -109,5 +85,4 @@ case "$OPTION" in
 	*)	invalid_func
 		;;
 esac
-
 done

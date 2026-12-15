@@ -8,6 +8,7 @@ source "$SOURCE/engine.sh"
 
 
 	update_conf(){
+		[ ! -f "$GAMES/library.conf" ] && touch "$GAMES/library.conf"
 		awk -F'|' -v id="$APPID" -v name="$GAME_NAME" -v plat="$PLATFORM" -v exe="$CUSTOM_EXE" -v args="$ARGS" '
 			$1 == id { print id "|" name "|" plat "|" exe "|" args; next }
 			{ print }
@@ -15,7 +16,7 @@ source "$SOURCE/engine.sh"
 	}
 
 	run_game(){
-	
+	local CMD FINAL_CMD LINUX_PREFIX GOLDBERGL_SETTINGS GOLDBERGL64_SETTINGS GOLDBERGW_SETTINGS GOLDBERGW64_SETTINGS file
 		if [ "$PLATFORM" == "Linux" ]; then
 			chmod +x "$TARGET"
 			CMD="\"$TARGET\""
@@ -64,7 +65,7 @@ source "$SOURCE/engine.sh"
 
 	
 	suboption_game(){
-	
+		local ARCHIVE TIPO
 		if [ -d "$GAMES/$GAME_DIR" ]; then
 			ARCHIVE="$(uname -m)"
 			if [ "$PLATFORM" == "Linux" ]; then
@@ -90,7 +91,7 @@ source "$SOURCE/engine.sh"
 	}
 
 	submenu_lib(){ 
-	
+	local OPTION DELETEGAME DELETEPFX CONFIRMATION
 	while true; do
 	
 	clear
@@ -130,67 +131,52 @@ source "$SOURCE/engine.sh"
 			;;
 			2)	
 				while true; do
-				unset OPTION
 				read -p "$LIB_UPD " OPTION
-					if [[ "$VALUE" == [YySs] ]]; then
-						unset OPTION
+					if [[ "$OPTION" == [YySs] ]]; then
 						submenu_upd
 						break
-					
-					elif [[ "$VALUE" == [Nn] ]]; then
+					elif [[ "$OPTION" == [Nn] ]]; then
 						break
 					else
 						invalid_func
 					fi
 				done
+				unset OPTION
 			;;
 			3)
+				unset_func(){ unset DELETEPFX DELETEGAME CONFIRMATION
+				}
 				while true; do
 				read -p "$LIB_DEL $GAME_NAME? $YES_NOT: " DELETEGAME
-					if [[ "$DELETEGAME" == [YySs] ]]; then
-						read -p "$LIB_DEL_PFX $YES_NOT: " DELETEPFX
-							read -p "$LIB_DEL_CONFIRM " DELETEGAME
-								if [[ "$DELETEGAME" == "$DELETE" ]]; then
-									rm -rf "$GAMES/$GAME_DIR"
-									sed -i "/^${APPID}|/d" "$GAMES/library.conf"
-									unset DELETEGAME
-										if [[ "$DELETEPFX" == [YySs] ]]; then
-											if [ "$PLATFORM" == "Linux" ]; then
-												rm -rf "$ROOT/linuxprefix/$GAME_DIR"
-											fi
-											if [ "$PLATFORM" == "Windows" ]; then
-												rm -rf "$UMU/prefixes/$GAME_DIR"
-											fi
-										elif [[ "$DELETEPFX" == [Nn] ]]; then
-											if [ "$PLATFORM" == "Windows" ]; then
-												echo "$LIB_PFX$UMU/prefixes/$GAME_DIR"
-											fi
-											if [ "$PLATFORM" == "Linux" ]; then
-												echo "$LIB_PFX$ROOT/linuxprefix/$GAME_DIR"
-											fi
-										fi
-									unset DELETEPFX
-									read -p "$ENTER_MENU"
-									break
-								else
-									read -p "$GLOBAL_SEC"
-								fi
-						
-					elif [[ "$DELETEGAME" == [Nn] ]]; then
+				[[ "$DELETEGAME" == [Nn] ]] && unset_func && break 
+				[[ "$DELETEGAME" == [YySs] ]] && read -p "$LIB_DEL_PFX $YES_NOT: " DELETEPFX
+				[[ "$DELETEGAME" == [YySs] ]] && read -p "$LIB_DEL_CONFIRM " CONFIRMATION
+				[[ "$DELETEGAME" != [YyNnSs] ]] && invalid_func && break
+					if [ "$CONFIRMATION" == "$DELETE" ]; then
+						rm -rf "$GAMES/$GAME_DIR"
+						sed -i "/^${APPID}|/d" "$GAMES/library.conf"
+							if [[ "$DELETEPFX" == [YySs] ]]; then
+								[ "$PLATFORM" == "Linux" ] && rm -rf "$ROOT/linuxprefix/$GAME_DIR"
+								[ "$PLATFORM" == "Windows" ] && rm -rf "$UMU/prefixes/$GAME_DIR"
+							else
+								[ "$PLATFORM" == "Windows" ] && echo "$LIB_PFX$UMU/prefixes/$GAME_DIR"
+								[ "$PLATFORM" == "Linux" ] && echo "$LIB_PFX$ROOT/linuxprefix/$GAME_DIR"
+							fi
+						read -p "$ENTER_MENU"
+						unset_func
+						return
+					else
+						echo "$GLOBAL_SEC"
+						sleep 2
+						unset_func
 						break
-					
-					else 
-						invalid_func
 					fi
 				done
-				return
 			;;
 			4)	
 				while true; do
-				unset OPTION
-				read -p "$LIB_CUSTOMEXE2 $GAME_NAME? $YES_NOT: " OPTION
+				read -rp "$LIB_CUSTOMEXE2 $GAME_NAME? $YES_NOT: " OPTION
 					if [[ "$OPTION" == [YySs] ]]; then
-						unset OPTION
 						read -p "$LIB_CUSTOMEXE " OPTION
 							if [[ "$OPTION" == "$CUSTOM_EXEDEL" ]]; then
 								unset CUSTOM_EXE
@@ -212,11 +198,11 @@ source "$SOURCE/engine.sh"
 						continue
 					fi
 				done
+				unset OPTION
 			;;
 			5)	
 				while true; do
-					unset OPTION
-					read -p "$LIB_ARGSNEW $YES_NOT " OPTION
+					read -rp "$LIB_ARGSNEW $YES_NOT " OPTION
 						if [[ "$OPTION" == [YySs] ]]; then
 							echo "$LIB_ARGSHINT"
 							read -p "$LIB_ARGSALERT: " ARGS
@@ -229,16 +215,14 @@ source "$SOURCE/engine.sh"
 							continue
 						fi
 				done
-				continue
+				unset OPTION
 			;;
 			*)
 				invalid_func
 				clear
-				continue
 		esac
 		
 		done
-	
 	}
 
 if [[ "${BASH_SOURCE}" == "${0}" ]]; then

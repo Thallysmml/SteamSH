@@ -7,17 +7,11 @@ source "$SCRIPT_DIR/engine.sh"
 source "$THIRD"
 
 lib_func(){
-	if [ -z "$APPID" ]; then
-		echo "$INVALID_VALUE"
-		exit 3
-	fi
+	[ -z "$APPID" ] && echo "$INVALID_VALUE" && exit 3
 
 	LINE=$(grep "^${APPID}|" "$GAMES/library.conf")
 
-	if [ -z "$LINE" ]; then
-		echo "$INVALID_VALUE"
-		exit 3
-	fi
+	[ -z "$LINE" ] && echo "$INVALID_VALUE" && exit 3
 
 	GAME_NAME=$(echo "$LINE" | cut -d'|' -f2)
 	PLATFORM=$(echo "$LINE" | cut -d'|' -f3)
@@ -39,18 +33,12 @@ case "$1" in
 	;;
 	-l|--list)
 		SORTED_LIB=$(grep '^[0-9]' "$GAMES/library.conf" | sort -t'|' -k2,2f)
-		if [ -z "$SORTED_LIB" ]; then
-			echo "$LIB_NONE"
-		else
-			echo "$SORTED_LIB" | cut -d'|' -f1,2,3 --output-delimiter=' - '
-		fi
+		[ -z "$SORTED_LIB" ] && echo "$LIB_NONE" && exit 0
+		echo "$SORTED_LIB" | cut -d'|' -f1,2,3 --output-delimiter=' - '
 	;;
 	-i|--install)
 		APPID="$2"
-		if [ -z "$APPID" ]; then
-			echo "$INVALID_VALUE"
-			exit 3
-		fi
+		[ -z "$APPID" ] && echo "$INVALID_VALUE" && exit 3
 		submenu_eng
 	;;
 	-u|--update)
@@ -61,30 +49,34 @@ case "$1" in
 	-rm|--remove)
 		APPID="$2"
 		lib_func
+		unset_func(){ unset DELETEPFX DELETEGAME CONFIRMATION
+		}
+		while true; do
 		read -p "$LIB_DEL $GAME_NAME? $YES_NOT: " DELETEGAME
-		if [[ "$DELETEGAME" == [YySs] ]]; then
-			read -p "$LIB_DEL_PFX $YES_NOT: " DELETEPFX
-			read -p "$LIB_DEL_CONFIRM " CONFIRM_DEL
-			if [[ "$CONFIRM_DEL" == "$DELETE" ]]; then
+		[[ "$DELETEGAME" == [Nn] ]] && unset_func && exit 0
+		[[ "$DELETEGAME" == [YySs] ]] && read -p "$LIB_DEL_PFX $YES_NOT: " DELETEPFX
+		[[ "$DELETEGAME" == [YySs] ]] && read -p "$LIB_DEL_CONFIRM " CONFIRMATION
+		[[ "$DELETEGAME" != [YyNnSs] ]] && invalid_func && exit 0
+			if [ "$CONFIRMATION" == "$DELETE" ]; then
 				rm -rf "$GAMES/$GAME_DIR"
 				sed -i "/^${APPID}|/d" "$GAMES/library.conf"
-				if [[ "$DELETEPFX" == [YySs] ]]; then
-					if [ "$PLATFORM" == "Linux" ]; then
-						rm -rf "$ROOT/linuxprefix/$GAME_DIR"
-					elif [ "$PLATFORM" == "Windows" ]; then
-						rm -rf "$UMU/prefixes/$GAME_DIR"
+					if [[ "$DELETEPFX" == [YySs] ]]; then
+						[ "$PLATFORM" == "Linux" ] && rm -rf "$ROOT/linuxprefix/$GAME_DIR"
+						[ "$PLATFORM" == "Windows" ] && rm -rf "$UMU/prefixes/$GAME_DIR"
+					else
+						[ "$PLATFORM" == "Windows" ] && echo "$LIB_PFX$UMU/prefixes/$GAME_DIR"
+						[ "$PLATFORM" == "Linux" ] && echo "$LIB_PFX$ROOT/linuxprefix/$GAME_DIR"
 					fi
-				elif [[ "$DELETEPFX" == [Nn] ]]; then
-					if [ "$PLATFORM" == "Linux" ]; then
-						echo "$LIB_PFX$ROOT/linuxprefix/$GAME_DIR"
-					elif [ "$PLATFORM" == "Windows" ]; then
-						echo "$LIB_PFX$UMU/prefixes/$GAME_DIR"
-					fi
-				fi
+				read -p "$ENTER_MENU"
+				unset_func
+				exit 0
 			else
 				echo "$GLOBAL_SEC"
+				sleep 2
+				unset_func
+				exit 0
 			fi
-		fi
+		done
 	;;
 	-upgrade|--upgrade)
 		source "$INSTALLER"

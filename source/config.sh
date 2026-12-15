@@ -18,7 +18,6 @@ fi
 		*)
 		source "$SOURCE/TXT/eng.lang"
 		;;
-
 	esac
 
 #BIBLIOTECA DE VARIÁVEIS
@@ -51,10 +50,7 @@ lib_print(){
 game_selection(){
 		LINE=$(echo "$SORTED_LIB" | sed -n "${OPTION}p")
 		
-			if [ -z "$LINE" ]; then
-				invalid_func
-				continue
-			fi
+		[ -z "$LINE" ] && invalid_func && continue
 		
 		APPID=$(echo "$LINE" | cut -d'|' -f1)
 		GAME_NAME=$(echo "$LINE" | cut -d'|' -f2)
@@ -64,7 +60,7 @@ game_selection(){
 		GAME_DIR="$(echo "$GAME_NAME" | tr -d ':/\\*?"<>|&')"
 }
 language_func(){
-
+local OPTION KEY PRESS
 while true; do
 clear
 
@@ -77,7 +73,12 @@ clear
 	[ -n "$USER_STEAM" ] && echo "0- $BACK_TO_MENU"
 	echo "==================================="
 	read -p "Select a language to start: " OPTION
-
+	
+	qkey_func(){ 
+	read -rp "$PRESS " KEY
+	[[ "$KEY" == [Qq] ]] && return 1
+	return 0
+	}
 	case "$OPTION" in
 		0)
 			if [ -z "$USER_STEAM" ]; then
@@ -92,52 +93,28 @@ clear
 		;;
 		1)
 		echo "Do you really want ENGLISH?"
-		read -rsn1 -p "Press ENTER to continue or Q to go back... " KEY
-
-			if [[ "$KEY" == "q" || "$KEY" == "Q" ]]; then
-			continue
-			fi
-	
+		PRESS="Press ENTER to continue or Q to go back..."
+		qkey_func || continue
 		LANGUAGE="en"
-		
 		sed -i "s|^LANGUAGE=.*|LANGUAGE=\"$LANGUAGE\"|" "$SOURCE/TXT/configpath.conf"
-		
 		break
-		
 		;;
-	
 		2)
 		echo "Você realmente quer PORTUGUÊS?"
-		read -rsn1 -p "Pressione ENTER para continuar ou Q para voltar... " KEY
-
-			if [[ "$KEY" == "q" || "$KEY" == "Q" ]]; then
-			continue
-			fi
-	
+		PRESS="Pressione ENTER para continuar ou Q para voltar..."
+		qkey_func || continue
 		LANGUAGE="pt"
-		
 		sed -i "s|^LANGUAGE=.*|LANGUAGE=\"$LANGUAGE\"|" "$SOURCE/TXT/configpath.conf"
-		
 		break
-		
 		;;
-	
 		3)
 		echo "¿Realmente quieres ESPAÑOL?"
-		read -rsn1 -p "Presiona ENTER para continuar o Q para volver... " KEY
-
-			if [[ "$KEY" == "q" || "$KEY" == "Q" ]]; then
-    			continue
-			fi
-		
+		PRESS="Presiona ENTER para continuar o Q para volver..."
+		qkey_func || continue
 		LANGUAGE="es"
-		
 		sed -i "s|^LANGUAGE=.*|LANGUAGE=\"$LANGUAGE\"|" "$SOURCE/TXT/configpath.conf"
-		
 		break
-		
-		;;
-	
+		;;	
 		4)
 		LANGUAGE="${LANG%%_*}"
 		case "$LANGUAGE" in
@@ -146,30 +123,22 @@ clear
 			*)  source "$SOURCE/TXT/eng.lang" ;;
 		esac
 		echo "$DEFAULT_INI $LANGUAGE"
-
-		read -rsn1 -p "$DEFAULT_INI2 " KEY
-			
-			if [[ "$KEY" == "q" || "$KEY" == "Q" ]]; then
-			unset LANGUAGE
-			continue
-			fi
-			
+		PRESS="$DEFAULT_INI2"
+		unset LANGUAGE
+		qkey_func || continue
 		sed -i "s|^LANGUAGE=.*|LANGUAGE=\"$LANGUAGE\"|" "$SOURCE/TXT/configpath.conf"
-		
 		break
-		
 		;;
 		*)
 		unset LANGUAGE
 		LANGUAGE="${LANG%%_*}"
 		source "$SOURCE/config.sh"
 		echo "$INVALID_VALUE"
-			read -p "$ENTER_RETRY"
-			unset LANGUAGE
-			continue
+		read -p "$ENTER_RETRY"
+		unset LANGUAGE
+		continue
 		;;
 	esac
-
 done
 
 echo ""
@@ -179,6 +148,7 @@ source "$SOURCE/config.sh"
 }
 
 shortcut_func(){ 
+local OPTION DESKTOP_ARC DESKTOP_DIR
 
 DESKTOP_ARC="[Desktop Entry]
 Type=Application
@@ -190,7 +160,6 @@ Terminal=true
 Categories=Game;"
 
 while true; do
-
 	if [ ! -f "$HOME/.local/share/applications/steamsh.desktop" ]; then
 		unset OPTION
 		echo ""
@@ -265,62 +234,49 @@ nickname_func(){ unset OPTION
 #NICKNAME
 
 while true; do
-	
 	echo ""
 	read -p "$USERNAME_INI " USER_STEAM
+	[[ -z "${USER_STEAM// }" ]] && echo "$USERNAME_NONE" && continue
 	read -p "$USERCONFIRMATION_INI $USER_STEAM? $YES_NOT: " OPTION
-	
 		if [[ "$OPTION" == [YySs] ]]; then
 			sed -i "s|^USER_STEAM=.*|USER_STEAM=\"$USER_STEAM\"|" "$SOURCE/TXT/configpath.conf"
 			mkdir -p "$GOLD/name"
 			printf "%s" "$USER_STEAM" > "$GOLD/name/account_name.txt"
 			printf '[user::general]\naccount_name=%s\n' "${USER_STEAM:-gse orca}" > "$GOLD/name/configs.user.ini"
-			break
-			
+			break	
 		elif [[ "$OPTION" == [Nn] ]]; then
 			continue
 		else
-			echo "$INVALID_VALUE"
-			read -p "$ENTER"
+			invalid_func
 			continue
 		fi
-
 done
-
 clear
 }
 
 uninstaller_func(){
-
+local OPTION REMOVE NAME
 dry_func(){
-
 while true; do
 	read -p "$MENU_UNI_CONFIRM $YES_NOT: " OPTION
-		if [[ "$OPTION" == [YySs] ]]; then
-			read -p "$MENU_UNI_CONFIRM2 " REMOVE
-				if [[ "$REMOVE" == "$DELETE" ]]; then
-					REMOVE="true"
-					return
-				else 
-					REMOVE="false"
-					echo "$GLOBAL_SEC"
-					sleep 2
-					return
-				fi
-		elif [[ "$OPTION" == [Nn] ]]; then
+	[[ "$OPTION" == [YySs] ]] && read -p "$MENU_UNI_CONFIRM2 " REMOVE
+	[[ "$OPTION" == [Nn] ]] && return
+	[[ "$OPTION" != [YySsNn] ]] && echo "$INVALID_VALUE" && read -p "$ENTER_RETRY" && continue
+	[ "$REMOVE" != "$DELETE" ] && echo "$GLOBAL_SEC" && sleep 2 && return
+	[ "$REMOVE" == "$DELETE" ] && REMOVE=true
+		if [[ "$OPTION" == [YySs] ]] && [ "$REMOVE" == "true" ]; then
+			read -p "$MENU_UNI_CONFIRM_EXTRA: " NAME
 			return
 		else
-			echo "$INVALID_VALUE"
-			read -p "$ENTER_RETRY"
-			continue
+			echo "$GLOBAL_SEC"
+			sleep 2
+			return
 		fi
 done
 }
 
 while true; do
 clear
-unset REMOVE
-unset OPTION
 echo "$MENU_UNI"
 read -p "$CHOOSE " OPTION
 
@@ -329,13 +285,11 @@ case "$OPTION" in
 		return
 	;;
 	1)
-		unset OPTION
 		echo ""
 		echo "$MENU_UNI_NOTE"
-		
 		dry_func
 		
-		if [[ "$REMOVE" == "true" ]]; then
+		if [[ "$NAME" == "$USER_STEAM" ]]; then
 			rm -f "$HOME/.local/bin/steamsh" "$HOME/.local/share/applications/steamsh.desktop" "$(xdg-user-dir DESKTOP)/steamsh.desktop"
 			rm -rf "$SOURCE" "$GOLD" "$INI" "$INSTALLER" "$ROOT/readme.md" "$ROOT/LICENSE.goldberg" "$ROOT/LICENSE.umu"
 			rm -f "$UMU/umu-run" "$UMU/umu_run.py"
@@ -346,37 +300,27 @@ case "$OPTION" in
 		fi
 	;;
 	2)
-		unset OPTION
 		echo ""
 		echo "$MENU_UNI_NOTE2"
-		
 		dry_func
 		
 		
-		if [[ "$REMOVE" == "true" ]]; then
-			read -p "$MENU_UNI_CONFIRM_EXTRA: " NAME
-			if [[ "$NAME" == "$USER_STEAM" ]]; then
-				rm -f "$HOME/.local/bin/steamsh" "$HOME/.local/share/applications/steamsh.desktop" "$(xdg-user-dir DESKTOP)/steamsh.desktop"
-				rm -rf "$ROOT"
-				echo "Foi bom enquanto durou..."
-				exit 2
-			else
-				echo "$GLOBAL_SEC"
-				sleep 2
-				continue
-			fi
+		if [[ "$NAME" == "$USER_STEAM" ]]; then
+			rm -f "$HOME/.local/bin/steamsh" "$HOME/.local/share/applications/steamsh.desktop" "$(xdg-user-dir DESKTOP)/steamsh.desktop"
+			rm -rf "$ROOT"
+			echo "Foi bom enquanto durou..."
+			exit 2
 		else
 			continue
 		fi
 	;;
 	3)
-		unset OPTION
 		echo ""
 		echo "$MENU_UNI_NOTE3"
 		
 		dry_func
 		
-		if [[ "$REMOVE" == "true" ]]; then
+		if [[ "$NAME" == "$USER_STEAM" ]]; then
 			rm -rf "$GAMES"/* "$UMU/prefixes"/* "$ROOT/linuxprefix"/*
 			touch "$GAMES/library.conf"
 		else
@@ -390,5 +334,4 @@ case "$OPTION" in
 	;;
 esac
 done
-
 }
