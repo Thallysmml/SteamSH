@@ -50,7 +50,7 @@ lib_print(){
 game_selection(){
 		LINE=$(echo "$SORTED_LIB" | sed -n "${OPTION}p")
 		
-		[ -z "$LINE" ] && invalid_func && continue
+		[ -z "$LINE" ] && invalid_func && return 1
 		
 		APPID=$(echo "$LINE" | cut -d'|' -f1)
 		GAME_NAME=$(echo "$LINE" | cut -d'|' -f2)

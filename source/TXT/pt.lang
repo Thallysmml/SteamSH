@@ -53,7 +53,7 @@ SUBMENU_CONFIG="==========================================
 
 MENU_UPDATER="Atualizar o SteamSH?"
 
-MENU_UNI="=============================================
+MENU_UNI="============================================
                 Desinstalador
 ============================================
 1- Desinstalação parcial do SteamSH (SEGURA)

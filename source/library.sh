@@ -248,8 +248,7 @@ case "$OPTION" in
 		continue
 	;;
 	*)
-		game_selection
-		submenu_lib
+		game_selection && submenu_lib
 		continue
 	;;
 esac
